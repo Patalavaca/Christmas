@@ -1653,54 +1653,54 @@ renderGrid();
 // ═══════════════════════════════════════════════
 const EI_KEYS = ['christmas_v2'];
 
-function eiOpen(){{
+function eiOpen(){
   document.getElementById('ei-code-area').value='';
   document.getElementById('ei-copy-btn').style.display='block';
   document.getElementById('ei-confirm-btn').style.display='none';
   document.getElementById('ei-overlay').classList.add('show');
-}}
-function eiClose(){{document.getElementById('ei-overlay').classList.remove('show')}}
+}
+function eiClose(){document.getElementById('ei-overlay').classList.remove('show')}
 
-function eiExport(){{
+function eiExport(){
   const data={};
-  EI_KEYS.forEach(k=>{{const v=localStorage.getItem(k);if(v)data[k]=v;}});
+  EI_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v)data[k]=v;});
   const code=btoa(unescape(encodeURIComponent(JSON.stringify(data))));
   document.getElementById('ei-code-area').value=code;
   document.getElementById('ei-copy-btn').style.display='block';
   document.getElementById('ei-confirm-btn').style.display='none';
-}}
+}
 
-function eiImportMode(){{
+function eiImportMode(){
   document.getElementById('ei-code-area').value='';
   document.getElementById('ei-code-area').placeholder='Paste your backup code here...';
   document.getElementById('ei-copy-btn').style.display='none';
   document.getElementById('ei-confirm-btn').style.display='block';
-}}
+}
 
-function eiCopy(){{
+function eiCopy(){
   const code=document.getElementById('ei-code-area').value;
   if(!code)return;
-  navigator.clipboard.writeText(code).then(()=>{{
+  navigator.clipboard.writeText(code).then(()=>{
     document.getElementById('ei-copy-btn').textContent='Copied ✓';
     setTimeout(()=>document.getElementById('ei-copy-btn').textContent='Copy code',2000);
-  }}).catch(()=>{{
+  }).catch(()=>{
     document.getElementById('ei-code-area').select();
     document.execCommand('copy');
-  }});
-}}
+  });
+}
 
-function eiConfirmImport(){{
+function eiConfirmImport(){
   const code=document.getElementById('ei-code-area').value.trim();
   if(!code)return;
-  try{{
+  try{
     const data=JSON.parse(decodeURIComponent(escape(atob(code))));
     Object.entries(data).forEach(([k,v])=>localStorage.setItem(k,v));
     eiClose();
     setTimeout(()=>location.reload(),300);
-  }}catch(e){{
+  }catch(e){
     alert('Invalid backup code — please check and try again');
-  }}
-}}
+  }
+}
 </script>
 <!-- EXPORT/IMPORT -->
 <div id="ei-overlay" onclick="eiClose()">
