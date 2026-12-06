@@ -1275,8 +1275,6 @@ function renderGrid(){
     sceneSVG.setAttribute('preserveAspectRatio','xMidYMid slice');
     aim.scene(sceneSVG);
     // Title + progress label overlay
-    const prog=getProgress(aim.id);
-    const total=aim.steps.length;
     const labelG=document.createElementNS('http://www.w3.org/2000/svg','g');
     // Background pill
     const pill=document.createElementNS('http://www.w3.org/2000/svg','rect');
